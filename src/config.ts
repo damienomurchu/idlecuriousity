@@ -3,10 +3,11 @@ import defaultOgImage from './assets/og-default.png';
 
 export const site = {
   name: 'Idle Curiosity',
-  description: 'Essays, notes, and projects about taking the slower route.',
-  url: 'https://example.com',
+  description:
+    'Essays, notes, and small projects from Dublin—following ideas wherever curiosity leads.',
+  url: 'https://idlecuriousity.net',
   locale: 'en', // 'en' | 'ko' | 'hu' — UI strings come from src/i18n/<locale>.ts
-  author: 'Ada Marlow', // Fictional demo author. Replace with your name
+  author: 'Damien Murphy',
   defaultOgImage, // 1200×630. A post's heroImage takes precedence
 } as const;
 
@@ -15,19 +16,6 @@ export const nav = {
     { label: 'Writing', href: '/blog' },
     { label: 'Projects', href: '/#projects' },
     { label: 'About', href: '/about' },
-  ],
-  footer: [
-    {
-      title: 'Legal',
-      links: [
-        { label: 'Privacy', href: '/privacy' },
-        { label: 'Terms', href: '/terms' },
-      ],
-    },
-  ],
-  social: [
-    { label: 'GitHub', href: 'https://github.com/', icon: 'lucide:github' },
-    // Icons are Lucide names (https://lucide.dev/icons), e.g. { label: 'Mastodon', href: '…', icon: 'lucide:at-sign' }
   ],
 } as const;
 
@@ -44,14 +32,6 @@ export const blog = {
 
 export const features = {
   darkMode: true,
-};
-
-// Forms post to static-friendly services. With an empty value the form still renders but won't submit.
-export const forms = {
-  web3formsKey: '', // /contact — access key from https://web3forms.com
-  newsletter: {
-    action: '', // subscribe URL that accepts a single `email` field
-  },
 };
 
 export const analytics = {

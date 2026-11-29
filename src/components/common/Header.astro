@@ -1,4 +1,5 @@
 ---
+import { Icon } from 'astro-icon/components';
 import { features, nav, site } from '../../config';
 import { useT } from '../../i18n/t';
 import ThemeToggle from './ThemeToggle.astro';
@@ -35,6 +36,15 @@ const isCurrent = (href: string) => {
         ))}
       </ul>
     </nav>
-    {features.darkMode && <ThemeToggle />}
+    <div class="flex items-center">
+      <a
+        href="/rss.xml"
+        aria-label={t.rss}
+        class="text-muted hover:text-foreground inline-flex size-10 items-center justify-center rounded-full transition-colors"
+      >
+        <Icon name="lucide:rss" class="size-5" aria-hidden="true" />
+      </a>
+      {features.darkMode && <ThemeToggle />}
+    </div>
   </div>
 </header>
