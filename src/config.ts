@@ -2,8 +2,8 @@
 import defaultOgImage from './assets/og-default.png';
 
 export const site = {
-  name: 'Pilcrow',
-  description: 'A minimal, typography-first Astro theme.',
+  name: 'Idle Curiosity',
+  description: 'Essays, notes, and projects about taking the slower route.',
   url: 'https://example.com',
   locale: 'en', // 'en' | 'ko' | 'hu' — UI strings come from src/i18n/<locale>.ts
   author: 'Ada Marlow', // Fictional demo author. Replace with your name
@@ -12,9 +12,9 @@ export const site = {
 
 export const nav = {
   header: [
-    { label: 'Blog', href: '/blog' },
+    { label: 'Writing', href: '/blog' },
+    { label: 'Projects', href: '/#projects' },
     { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
   ],
   footer: [
     {
@@ -32,7 +32,7 @@ export const nav = {
 } as const;
 
 export const seo = {
-  titleTemplate: '%s · Pilcrow',
+  titleTemplate: '%s · Idle Curiosity',
   twitterHandle: '',
   jsonLd: { type: 'Person' as 'Person' | 'Organization', name: site.author },
 };

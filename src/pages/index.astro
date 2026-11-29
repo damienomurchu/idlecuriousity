@@ -1,29 +1,185 @@
 ---
-// Home. Change section order and copy here. Section components live in src/components/sections/.
-// A writer's home page: a short introduction, then the latest posts.
+import { Image } from 'astro:assets';
+import dublinRain from '../assets/dublin-rain.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/sections/Hero.astro';
-import Newsletter from '../components/sections/Newsletter.astro';
-import RecentPosts from '../components/sections/RecentPosts.astro';
-import { useT } from '../i18n/t';
-import { getPosts } from '../utils/posts';
-import { forms } from '../config';
-
-const t = useT(Astro.currentLocale);
-
-const recent = (await getPosts()).slice(0, 6);
 ---
 
-<BaseLayout>
-  <Hero
-    eyebrow="Ada Marlow’s notebook"
-    title="Reading slowly, and writing about it."
-    lede="Essays on the books that take me a month to finish, the notes I leave in their margins, and the few habits of print I refuse to give up. A new one turns up every few weeks."
-  />
-  <RecentPosts title="Recent writing" posts={recent} moreLabel={t.allPosts} moreHref="/blog/" />
-  <Newsletter
-    title="The Sunday letter"
-    body="The week’s essay, three things worth reading, and a closing line. Every letter has an unsubscribe link at the bottom."
-    action={forms.newsletter.action}
-  />
+<BaseLayout
+  title="Idle Curiosity"
+  description="Essays, notes, and projects about books, walking, and taking the slower route."
+>
+  <div class="home mx-auto max-w-3xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+    <section class="featured" aria-labelledby="featured-title">
+      <p class="rubric">Featured essay</p>
+      <h1 id="featured-title">On the pleasure of slow reading</h1>
+      <p class="dek">
+        A case for fewer books, read with more attention—and for making room for sentences that ask
+        us to linger.
+      </p>
+      <a class="text-link" href="/blog/on-the-pleasure-of-slow-reading/">
+        Read the essay <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="dublin-note ruled" aria-labelledby="dublin-title">
+      <figure>
+        <Image
+          src={dublinRain}
+          alt="People walking along a rain-soaked Dublin street"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 639px) 100vw, 430px"
+          loading="eager"
+        />
+        <figcaption>
+          Photograph by <a href="https://unsplash.com/photos/HnWeF63StJo">E Vos</a> on Unsplash
+        </figcaption>
+      </figure>
+      <div>
+        <h2 id="dublin-title">A note from Dublin</h2>
+        <p>
+          Rain again today, the kind that empties the streets and makes the city feel quietly its
+          own. I walked a little further than planned, which turned out to be exactly right.
+        </p>
+      </div>
+    </section>
+
+    <section class="ruled reading" aria-labelledby="reading-title">
+      <h2 id="reading-title" class="rubric">
+        Recent reading
+      </h2>
+      <ul>
+        <li>
+          <cite>The Coast Road</cite> by Alan Garner
+        </li>
+        <li>
+          <cite>The Years</cite> by Annie Ernaux
+        </li>
+        <li>
+          <cite>A Traveller’s Ireland</cite> by Dervla Murphy
+        </li>
+        <li>
+          <cite>The Loneliness of the Long-Distance Walker</cite> by Will Self
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="ruled project" aria-labelledby="project-title">
+      <p class="rubric">A project</p>
+      <h2 id="project-title">
+        <a href="/blog/tag/notes/">A Dublin Notebook</a>
+      </h2>
+      <p>An occasional collection of walks, notes, and photographs from around the city.</p>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .home {
+    font-size: 1.125rem;
+  }
+
+  .rubric {
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .featured h1 {
+    max-width: 15ch;
+    margin-top: 0.75rem;
+    font-size: clamp(2.75rem, 9vw, 5rem);
+    font-weight: 350;
+    letter-spacing: -0.035em;
+    line-height: 0.97;
+  }
+
+  .dek {
+    max-width: 40rem;
+    margin-top: 1rem;
+    font-size: clamp(1.15rem, 3vw, 1.35rem);
+    line-height: 1.45;
+  }
+
+  .text-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .ruled {
+    border-top: 1px solid var(--color-border);
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .dublin-note {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .dublin-note img {
+    width: 100%;
+    aspect-ratio: 1.2;
+    object-fit: cover;
+    filter: grayscale(1) contrast(0.94);
+  }
+
+  figcaption {
+    color: var(--color-muted);
+    margin-top: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.675rem;
+    line-height: 1.4;
+  }
+
+  .dublin-note h2 {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .dublin-note p {
+    margin-top: 0.65rem;
+    line-height: 1.45;
+  }
+
+  .reading ul {
+    margin-top: 0.8rem;
+    padding-left: 1.6rem;
+    list-style: disc;
+    line-height: 1.55;
+  }
+
+  .reading cite {
+    font-style: italic;
+  }
+
+  .project h2 {
+    margin-top: 0.65rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .project h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .project > p:last-child {
+    margin-top: 0.3rem;
+    line-height: 1.45;
+  }
+
+  @media (width >= 40rem) {
+    .dublin-note {
+      grid-template-columns: minmax(0, 1.65fr) minmax(12rem, 1fr);
+      align-items: start;
+    }
+  }
+</style>
