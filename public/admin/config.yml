@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: damienomurchu/idlecuriousity
+  branch: main
+
+media_folder: /src/assets/blog
+public_folder: ../../assets/blog
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: /src/content/blog
+    extension: mdx
+    create: true
+    slug: '{{slug}}'
+    preview_path: /blog/{{slug}}
+    fields:
+      - name: title
+        label: Title
+        widget: string
+
+      - name: description
+        label: Description
+        widget: text
+        hint: A short description used in post listings and social previews.
+        pattern:
+          - '^.{1,160}$'
+          - Use between 1 and 160 characters.
+
+      - name: pubDate
+        label: Publication date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+
+      - name: updatedDate
+        label: Updated date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+
+      - name: heroImage
+        label: Hero image
+        widget: image
+        required: false
+        media_folder: /src/assets/blog
+        public_folder: ../../assets/blog
+
+      - name: heroAlt
+        label: Hero image alt text
+        widget: string
+        required: false
+        hint: Required by the site when a hero image is present.
+
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        field:
+          label: Tag
+          name: tag
+          widget: string
+
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+
+      - name: body
+        label: Body
+        widget: richtext
+        format: mdx
