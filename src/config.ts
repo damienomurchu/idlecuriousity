@@ -14,6 +14,7 @@ export const site = {
 export const nav = {
   header: [
     { label: 'Writing', href: '/blog' },
+    { label: 'Images', href: '/images' },
     { label: 'Projects', href: '/#projects' },
     { label: 'About', href: '/about' },
   ],

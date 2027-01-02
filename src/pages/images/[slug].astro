@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ImagePostLayout from '../../layouts/ImagePostLayout.astro';
+import { getImagePosts, imageSlug } from '../../utils/posts';
+
+export const getStaticPaths = (async () =>
+  (await getImagePosts()).map((post) => ({
+    params: { slug: imageSlug(post) },
+    props: { post },
+  }))) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+---
+
+<ImagePostLayout post={post} />

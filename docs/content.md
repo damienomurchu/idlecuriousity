@@ -30,6 +30,21 @@ tags: [reading]
 ---
 ```
 
+## images
+
+Files: `src/content/images/<slug>/index.mdx`. Each entry becomes `/images/<slug>/`.
+Sveltia CMS creates the entry folder and stores its uploaded images next to `index.mdx`.
+
+Fields:
+
+- `title` (string, required)
+- `pubDate` (date, required)
+- `images` (array, required) — between 1 and 3 items, each with a local `src` image and required `alt` text
+- `text` (string array, optional) — lines displayed below the image set
+- `draft` (boolean, default `false`) — `true` excludes the post from the production build
+
+Images are managed from the **Images** collection in Sveltia CMS and appear at `/images/`.
+
 ## MDX features
 
 - Footnotes, tables, and task lists (GFM) are supported out of the box.

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useT } from '../../i18n/t';
+import { formatDate, imageHref, getImagePosts } from '../../utils/posts';
+
+const t = useT(Astro.currentLocale);
+const posts = await getImagePosts();
+---
+
+<BaseLayout title={t.images} description={t.imagesDescription}>
+  <div class="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
+    <h1 class="text-5xl font-light tracking-tight">{t.images}</h1>
+    <p class="text-muted mt-4 text-xl">{t.imagesDescription}</p>
+    <ol class="mt-12 grid gap-10 sm:grid-cols-2">
+      {posts.map((post) => (
+        <li>
+          <a href={imageHref(post)} class="group block no-underline">
+            <Image
+              src={post.data.images[0].src}
+              alt={post.data.images[0].alt}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 640px) 50vw, 100vw"
+              class="h-auto w-full rounded transition-opacity group-hover:opacity-80"
+            />
+            <p class="text-muted mt-4 font-sans text-sm">
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate, Astro.currentLocale)}
+              </time>
+            </p>
+            <h2 class="mt-1 text-2xl font-medium text-foreground group-hover:text-primary">
+              {post.data.title}
+            </h2>
+            {post.data.text[0] && <p class="text-muted mt-2">{post.data.text[0]}</p>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

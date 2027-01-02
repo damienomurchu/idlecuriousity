@@ -7,6 +7,9 @@ backend:
   base_url: https://sveltia-cms-auth.damienomurchu.workers.dev
   auth_methods: [oauth]
 
+output:
+  omit_empty_optional_fields: true
+
 media_folder: /src/assets/blog
 public_folder: /src/assets/blog
 
@@ -76,3 +79,55 @@ collections:
         label: Body
         widget: richtext
         format: mdx
+
+  - name: images
+    label: Images
+    label_singular: Image post
+    folder: /src/content/images
+    path: '{{slug}}/index'
+    extension: mdx
+    create: true
+    preview_path: /images/{{slug}}
+    media_folder: ''
+    public_folder: ''
+    fields:
+      - name: title
+        label: Title
+        widget: string
+
+      - name: pubDate
+        label: Publication date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+
+      - name: images
+        label: Images
+        widget: list
+        min: 1
+        max: 3
+        hint: Add between one and three images. Each image needs descriptive alt text.
+        fields:
+          - name: src
+            label: Image
+            widget: image
+
+          - name: alt
+            label: Alt text
+            widget: string
+            hint: Describe the image for someone who cannot see it.
+
+      - name: text
+        label: Accompanying text
+        widget: list
+        required: false
+        hint: Optional lines of text shown below the image set.
+        field:
+          label: Line
+          name: line
+          widget: text
+
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false

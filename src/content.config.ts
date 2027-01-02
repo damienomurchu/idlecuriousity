@@ -22,4 +22,19 @@ const blog = defineCollection({
       }),
 });
 
-export const collections = { blog };
+const images = defineCollection({
+  loader: glob({ base: './src/content/images', pattern: '**/*.{md,mdx}' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      pubDate: z.coerce.date(),
+      images: z
+        .array(z.object({ src: image(), alt: z.string().min(1) }))
+        .min(1)
+        .max(3),
+      text: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { blog, images };

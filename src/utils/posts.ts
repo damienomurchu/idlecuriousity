@@ -16,3 +16,17 @@ export const tagHref = (tag: string) => `/blog/tag/${tagSlug(tag)}/`;
 
 export const formatDate = (date: Date, locale: string = site.locale) =>
   date.toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
+
+export type ImagePost = CollectionEntry<'images'>;
+
+/** Published image posts, newest first. Drafts show up only in dev. */
+export async function getImagePosts() {
+  const posts = await getCollection(
+    'images',
+    (post) => import.meta.env.DEV || !post.data.draft,
+  );
+  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export const imageSlug = (post: ImagePost) => post.id.replace(/\/index$/, '');
+export const imageHref = (post: ImagePost) => `/images/${imageSlug(post)}/`;
